@@ -3,7 +3,7 @@
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
       <div class="container">
-        <NuxtLink class="navbar-brand" to="/"><img src="/static/images/moron.jpg" alt="logo" height="75" width="125"/></NuxtLink>
+        <NuxtLink class="navbar-brand" to="/"><img src="https://moronproject.com/static/images/moron.jpg" alt="logo" height="75" width="125"/></NuxtLink>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive"
                 aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>

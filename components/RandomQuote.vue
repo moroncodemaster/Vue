@@ -18,20 +18,20 @@
 
 <script setup lang="ts">
 const backends = [
-  { id: 'ts', name: 'TypeScript', url: 'https://ts.moronproject.com/api/quote' },
-  { id: 'go', name: 'GoLang', url: 'https://go.moronproject.com/api/quote' },
-  { id: 'py', name: 'Python', url: 'https://py.moronproject.com/api/quote' },
-  { id: 'cs', name: 'C#', url: 'https://cs.moronproject.com/api/quote' }
+  { id: 'go', name: 'GoLang', url: 'https://moronproject.com/go' },
+  { id: 'py', name: 'Python', url: 'https://moronproject.com/py' },
+  { id: 'cs', name: 'C#', url: 'https://moronproject.com/cs' },
+  { id: 'ts', name: 'TypeScript', url: 'https://moronproject.com/ts' },
 ]
 
-const selectedBackend = ref('ts')
+const selectedBackend = ref('go')
 
-onMounted(() => {
+if (import.meta.client) {
   const saved = localStorage.getItem('selected_quote_backend')
   if (saved && backends.some(b => b.id === saved)) {
     selectedBackend.value = saved
   }
-})
+}
 
 const saveBackend = () => {
   localStorage.setItem('selected_quote_backend', selectedBackend.value)
@@ -42,9 +42,9 @@ const currentUrl = computed(() => {
   return backend ? backend.url : '/api/quote'
 })
 
-const { data: quote, pending, error, refresh } = await useFetch<string>(() => currentUrl.value, {
-  key: 'quote',
-  watch: [selectedBackend]
+const { data: quote, pending, error, refresh } = useFetch<string>(() => currentUrl.value, {
+  watch: [selectedBackend],
+  server: true
 })
 </script>
 
