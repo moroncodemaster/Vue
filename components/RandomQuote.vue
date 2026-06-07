@@ -22,6 +22,8 @@ const backends = [
   { id: 'py', name: 'Python', url: 'https://moronproject.com/py' },
   { id: 'cs', name: 'C#', url: 'https://moronproject.com/cs' },
   { id: 'ts', name: 'TypeScript', url: 'https://moronproject.com/ts' },
+  { id: 'rs', name: 'Rust', url: 'https://moronproject.com/rs' },
+  { id: 'java', name: 'Java', url: 'https://moronproject.com/java' },
 ]
 
 const selectedBackend = ref('go')
